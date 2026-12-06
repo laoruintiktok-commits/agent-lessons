@@ -1,0 +1,10 @@
+{
+  "generator": "adapters/build.py",
+  "platform": "any",
+  "lessons_path": "lessons/",
+  "lesson_count": 53,
+  "l0_count": 14,
+  "l1_count": 32,
+  "l2_count": 7,
+  "source_sha256": "77a93d6f5e5f58f6856a1a7ef4b52732b9a4a4eddb7f1234264a9f4c39e3de69"
+}

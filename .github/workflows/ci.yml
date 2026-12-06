@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Verify dist is reproducible from lessons
+        run: python adapters/build.py --check
+
+      - name: Verify all platform variants build
+        run: |
+          for p in windows linux macos; do
+            out=$(mktemp -d)
+            python adapters/build.py --platform "$p" --output "$out"
+          done
+
+      - name: Scan for private data
+        run: python scripts/redact.py

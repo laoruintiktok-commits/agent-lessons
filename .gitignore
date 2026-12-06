@@ -1,0 +1,9 @@
+local/overlay.yaml
+local/redact-private.txt
+local/installed/
+local/*.log
+/SKILL.md
+**/__pycache__/
+*.pyc
+.DS_Store
+.venv/
