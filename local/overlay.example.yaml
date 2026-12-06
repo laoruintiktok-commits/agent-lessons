@@ -19,7 +19,7 @@ private_tools:
 
 secrets:
   # 只写环境变量名，不写值
-  llm_key_env: ELECTRONHUB_API_KEY
+  llm_key_env: LLM_API_KEY
   llm_key_file: ~/.workbuddy/secrets/llm-api-key.txt
 
 platform: windows

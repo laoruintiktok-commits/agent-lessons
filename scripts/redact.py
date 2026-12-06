@@ -25,7 +25,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_PARTS = {".git", "__pycache__", "node_modules", ".venv", "local"}
+SKIP_PARTS = {".git", "__pycache__", "node_modules", ".venv"}
+# files that are gitignored anyway; skipped explicitly for the non-git fallback scan
+SKIP_FILES = {"redact-private.txt", "overlay.yaml"}
 ALLOW_MARK = "redact: allow"
 PLACEHOLDER = r"(?!(?:user|username|you|name|example|me|xxx|your[-_]?\w*)\b)"
 
@@ -74,6 +76,8 @@ def collect_files() -> list[Path]:
         candidates = [p for p in ROOT.rglob("*")]
     for path in candidates:
         if not path.is_file() or path.resolve() == self_path:
+            continue
+        if path.name in SKIP_FILES:
             continue
         if any(part in SKIP_PARTS for part in path.relative_to(ROOT).parts):
             continue
