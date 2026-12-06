@@ -13,11 +13,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+# Keep CJK output safe on Windows CI (cp1252 console).
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent.parent
 IGNORE = shutil.ignore_patterns(".git", "local", "dist", "__pycache__", "claude-review", "*.pyc", "_inbox.md")
@@ -30,6 +35,7 @@ class Runner:
         self.results: list[tuple[str, bool, str]] = []
 
     def run(self, *args: str) -> subprocess.CompletedProcess:
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
         return subprocess.run(
             [sys.executable, *args],
             cwd=self.root,
@@ -37,6 +43,7 @@ class Runner:
             text=True,
             encoding="utf-8",
             errors="replace",
+            env=env,
             timeout=120,
         )
 

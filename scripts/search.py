@@ -23,6 +23,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LESSONS_DIR = ROOT / "lessons"
+
+# Windows CI runs with a cp1252 console; printing CJK must not raise.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ENTRY_RE = re.compile(r"^## \[([^\]]+)\] (.+)$")
 FIELD_RE = re.compile(r"^- ([a-z_]+): (.+)$")
 LEVEL_ORDER = {"L0": 0, "L1": 1, "L2": 2}

@@ -25,6 +25,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LESSONS_DIR = ROOT / "lessons"
 ENTRY_RE = re.compile(r"^## \[([^\]]+)\] (.+)$")
+
+# Windows CI runs with a cp1252 console; printing CJK must not raise.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 FIELD_RE = re.compile(r"^- ([a-z_]+): (.+)$")
 
 MAX_L0 = 20
