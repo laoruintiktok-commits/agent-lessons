@@ -23,7 +23,7 @@
 - platform: any
 - level: L0
 - wrong: 在登录墙和验证码上一层层加大 headless 参数
-- right: 改查官方公开 API 或开放数据接口，通常稳定且返回结构化文本
+- right: 改查官方公开 API 或开放数据接口，通常稳定且返回结构化文本；遵守目标站 robots 与服务条款，不绕过权限限制
 - evidence: PubMed 网页静态/浏览器两条路都被挡，NCBI E-utilities 与 Europe PMC 直连可用
 - source: 2026-12-04
 
@@ -95,6 +95,6 @@
 - platform: any
 - level: L2
 - wrong: 在登录墙后反复调 headless 参数试图绕过
-- right: 换第三方正文页或缓存页，认清"页面能打开"与"数据能拿到"是两件事
+- right: 换第三方正文页或缓存页，认清"页面能打开"与"数据能拿到"是两件事；遵守目标站 robots 与服务条款，不规避登录墙
 - evidence: 某短视频搜索页浏览器能打开，但结果在登录墙后，内嵌数据只有站点配置
 - source: 2026-11-30

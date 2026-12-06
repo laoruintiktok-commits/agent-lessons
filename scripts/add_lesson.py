@@ -25,6 +25,9 @@ OVERLAY = ROOT / "local" / "overlay.yaml"
 ENTRY_RE = re.compile(r"^## \[([^\]]+)\]")
 VALID_LEVELS = ("L0", "L1", "L2")
 VALID_PLATFORMS = ("any", "windows", "linux", "macos")
+ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+INBOX = "_inbox.md"   # build.py skips files starting with "_", so nothing here reaches agents
 
 
 def ask(prompt: str, default: str = "") -> str:
@@ -83,8 +86,16 @@ def main() -> int:
     parser.add_argument("--right")
     parser.add_argument("--evidence")
     parser.add_argument("--source", default=date.today().isoformat())
+    parser.add_argument("--applies-to", default="", help="optional: which tools/agents this entry applies to")
+    parser.add_argument("--env", default="", help="optional: software and version this was verified on")
     parser.add_argument("--no-build", action="store_true")
     parser.add_argument("--no-sync", action="store_true")
+    parser.add_argument(
+        "--pending",
+        action="store_true",
+        help=f"write to lessons/{INBOX} instead (NOT loaded by agents until a human moves it); "
+             "use this when an agent adds lessons on its own",
+    )
     args = parser.parse_args()
 
     if not args.file and not args.id:
@@ -102,27 +113,49 @@ def main() -> int:
     right = args.right or ask("correct approach")
     evidence = args.evidence or ask("evidence")
     source = args.source or ask("source date", date.today().isoformat())
+    applies_to = args.applies_to
+    env = args.env
 
     if platform not in VALID_PLATFORMS:
         parser.error(f"bad platform: {platform}")
     if level not in VALID_LEVELS:
         parser.error(f"bad level: {level}")
+    if not ID_RE.match(lesson_id):
+        parser.error("bad id: use area/kebab-name, lowercase letters, digits and hyphens")
+    if not DATE_RE.match(source):
+        parser.error("--source must be YYYY-MM-DD")
+    for name, value in (("title", title), ("tags", tags), ("wrong", wrong), ("right", right),
+                        ("evidence", evidence), ("applies_to", applies_to), ("env", env)):
+        if "\n" in value or "\r" in value:
+            parser.error(f"--{name} must be a single line (a newline could forge extra entries)")
 
-    target = LESSONS_DIR / file_name
-    if not target.exists():
-        parser.error(f"not found: {target}")
+    if args.pending:
+        target = LESSONS_DIR / INBOX
+        if not target.exists():
+            target.write_text("# 待审核条目（不会被 build.py 读取，人工确认后移入对应主题文件）\n", encoding="utf-8")
+    else:
+        target = LESSONS_DIR / file_name
+        if not target.exists():
+            parser.error(f"not found: {target}")
 
     existing = target.read_text(encoding="utf-8")
-    if any(ENTRY_RE.match(line) and f"[{lesson_id}]" in line for line in existing.splitlines()):
+    all_text = "\n".join(p.read_text(encoding="utf-8") for p in LESSONS_DIR.glob("*.md"))
+    if any(ENTRY_RE.match(line) and f"[{lesson_id}]" in line for line in all_text.splitlines()):
         parser.error(f"id already exists: {lesson_id}")
 
-    block = "\n".join(
+    block_lines = [
+        "",
+        f"## [{lesson_id}] {title}",
+        f"- tags: {tags}",
+        f"- platform: {platform}",
+        f"- level: {level}",
+    ]
+    if applies_to:
+        block_lines.append(f"- applies_to: {applies_to}")
+    if env:
+        block_lines.append(f"- env: {env}")
+    block_lines.extend(
         [
-            "",
-            f"## [{lesson_id}] {title}",
-            f"- tags: {tags}",
-            f"- platform: {platform}",
-            f"- level: {level}",
             f"- wrong: {wrong}",
             f"- right: {right}",
             f"- evidence: {evidence}",
@@ -130,9 +163,14 @@ def main() -> int:
             "",
         ]
     )
+    block = "\n".join(block_lines)
     with target.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(block)
     print(f"added {lesson_id} to {target}")
+
+    if args.pending:
+        print("pending: not loaded by any agent until you move it into a topic file and rebuild")
+        return 0
 
     lesson = {
         "id": lesson_id,
@@ -149,7 +187,8 @@ def main() -> int:
             check=False,
         )
         if result.returncode != 0:
-            print("rebuild failed", file=sys.stderr)
+            target.write_text(existing, encoding="utf-8", newline="\n")   # roll back the bad entry
+            print("rebuild failed; the new entry was rolled back", file=sys.stderr)
             return result.returncode
         print("rebuilt dist/")
 

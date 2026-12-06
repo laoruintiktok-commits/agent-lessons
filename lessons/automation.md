@@ -4,6 +4,7 @@
 - tags: automation, scheduling
 - platform: any
 - level: L0
+- applies_to: 宿主内调度器定时任务
 - wrong: 设完自动化就认为会准时跑
 - right: 查调度器的真实 dispatch 日志计数，确认宿主进程常驻
 - evidence: 应用没常驻时 dispatch=0，持续运行完全落空
@@ -13,9 +14,10 @@
 - tags: automation, paths
 - platform: any
 - level: L0
-- wrong: 依赖 cwds 或相对路径定位脚本和解释器
+- applies_to: 宿主内自动化（cwds 等工作目录参数）；cron/计划任务同理
+- wrong: 依赖宿主的工作目录参数（如 cwds）或相对路径定位脚本和解释器
 - right: 把解释器和脚本路径写死成绝对路径
-- evidence: cwds 被系统改写成空目录占位符
+- evidence: 宿主把工作目录参数改写成空目录占位符，相对路径全部失效
 - source: 2026-11-29
 
 ## [automation/schtasks-permission] 系统级计划任务可用性视会话权限

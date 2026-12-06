@@ -31,6 +31,7 @@
 - tags: mcp, configuration
 - platform: any
 - level: L1
+- applies_to: 支持 enable_toolset / --all-tools 这类启动参数的 MCP 客户端
 - wrong: 运行时调 enable_toolset 解锁工具，或改完配置就在当前会话调用新工具
 - right: 改 MCP 配置的启动参数，再重启宿主应用或新开会话，工具列表在会话启动时确定
 - evidence: enable_toolset 返回 enabled、mcp.json 改完，当前会话 tools/list 都不刷新，重启后才出现新工具
@@ -40,8 +41,9 @@
 - tags: mcp, configuration
 - platform: any
 - level: L1
+- applies_to: 带 setup/doctor 子命令且会重写 MCP 配置的 CLI
 - wrong: doctor 建议跑 setup 就跑，把手工加的参数冲掉
 - right: 手工编辑配置文件加参数，重启生效
-- evidence: setup 覆写 args 去掉 --all-tools，与 doctor 形成死循环
+- evidence: 某 CLI 的 setup 覆写 args 去掉 --all-tools，与 doctor 形成死循环
 - source: 2026-12-04
 

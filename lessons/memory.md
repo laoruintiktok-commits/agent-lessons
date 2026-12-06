@@ -4,6 +4,7 @@
 - tags: memory, persistence
 - platform: any
 - level: L0
+- applies_to: 有用户级注入入口+工作区结构的 agent；其他 agent 用原生记忆
 - wrong: 把长期规则或重要结论只写在会话工作区日志里，指望下个会话还能读到
 - right: 用户级自动注入文件放指针，固定目录正文放完整内容
 - evidence: 工作区按时间戳隔离，换目录后新会话读不到旧日志；只有用户级文件每会话自动注入
@@ -13,9 +14,10 @@
 - tags: memory, tooling, paths
 - platform: any
 - level: L0
+- applies_to: 工作区按时间戳隔离的 agent；固定目录 agent 可放项目内
 - wrong: 把可复用脚本建在当前会话工作区
 - right: 统一装到用户级固定目录，仓库里只留模板和配置
-- evidence: 换工作区后脚本全部丢失，用户明确纠正过
+- evidence: 按时间戳隔离的工作区换目录后脚本全部丢失，用户明确纠正过
 - source: 2026-12-04
 
 ## [memory/record-immediately] 踩坑立刻沉淀，只写已核实

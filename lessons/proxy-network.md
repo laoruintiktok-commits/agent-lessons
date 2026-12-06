@@ -5,7 +5,7 @@
 - platform: any
 - level: L0
 - wrong: 直接信任注入的 HTTP_PROXY/HTTPS_PROXY 环境变量，失败后怀疑凭据
-- right: 用 curl -x <proxy> https://example.com -o /dev/null -w "%{http_code}" 先打一发，200 才继续
+- right: 用 `curl -x <proxy> https://example.com -o /dev/null -w "%{http_code}"` 先打一发，200 才继续
 - evidence: 环境变量里的代理返回 000，实际可用的是另一个本地端口；死代理报错被误读成凭据问题
 - source: 2026-11-30
 
@@ -22,7 +22,7 @@
 - tags: proxy, network, fallback
 - platform: any
 - level: L1
-- wrong: github.com / api.github.com 被重置后放弃下载
-- right: 改走对象存储 CDN、公共镜像或云厂商软件源
-- evidence: github.com 直连被重置，其 CDN 域名与公共镜像可达
+- wrong: github.com / api.github.com 被重置后放弃下载；或下载后直接执行
+- right: 改走对象存储 CDN、公共镜像或云厂商软件源；下载后校验哈希或签名，绝不直接执行下载内容
+- evidence: github.com 直连被重置，其 CDN 域名与公共镜像可达；镜像内容可能过期或被篡改，必须校验后才能用
 - source: 2026-11-29

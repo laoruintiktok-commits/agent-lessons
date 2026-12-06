@@ -24,9 +24,10 @@ DIST_DIR = ROOT / "dist"
 ENTRY_RE = re.compile(r"^## \[([^\]]+)\] (.+)$")
 FIELD_RE = re.compile(r"^- ([a-z_]+): (.+)$")
 REQUIRED_FIELDS = ("tags", "platform", "level", "wrong", "right", "evidence", "source")
+OPTIONAL_FIELDS = ("applies_to", "env")
 VALID_LEVELS = {"L0", "L1", "L2"}
 VALID_PLATFORMS = {"any", "windows", "linux", "macos"}
-KNOWN_FIELDS = set(REQUIRED_FIELDS)
+KNOWN_FIELDS = set(REQUIRED_FIELDS) | set(OPTIONAL_FIELDS)
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_L0 = 20          # README promises "L0 <= 20"
@@ -125,8 +126,8 @@ def _validate(entry: dict, filename: str) -> None:
         raise LessonError(f"{where} 'right' too long (max {MAX_RIGHT})")
     if entry["level"] == "L0" and len(entry["right"]) > MAX_L0_RIGHT:
         raise LessonError(f"{where} L0 'right' too long (max {MAX_L0_RIGHT})")
-    for field in ("title", "wrong", "right", "evidence"):
-        text = entry[field]
+    for field in ("title", "wrong", "right", "evidence", "applies_to", "env"):
+        text = entry.get(field, "")
         if INJECTION_RE.search(text):
             raise LessonError(f"{where} '{field}' looks like an instruction-override")
         if PIPE_SHELL_RE.search(text):
@@ -167,11 +168,22 @@ def _mark(entry: dict) -> str:
     return "" if entry["platform"] == "any" else f"[{entry['platform']}] "
 
 
+def _scope_note(entry: dict) -> str:
+    scope = entry.get("applies_to", "")
+    env = entry.get("env", "")
+    parts = []
+    if scope:
+        parts.append(f"适用：{scope}")
+    if env:
+        parts.append(f"环境：{env}")
+    return "（" + "；".join(parts) + "）" if parts else ""
+
+
 def _by_level(entries: list[dict], level: str) -> list[str]:
     lines = []
     for entry in entries:
         if entry["level"] == level:
-            lines.append(f"- **[{entry['id']}] {_mark(entry)}{entry['title']}** → {entry['right']}")
+            lines.append(f"- **[{entry['id']}] {_mark(entry)}{entry['title']}** → {entry['right']}{_scope_note(entry)}")
     return lines
 
 
@@ -186,7 +198,7 @@ def _index_by_file(entries: list[dict], level: str) -> list[str]:
         label = FILE_LABELS.get(filename, filename)
         lines.append(f"### {filename} — {label}")
         for entry in grouped[filename]:
-            lines.append(f"- [{entry['id']}] {_mark(entry)}{entry['title']} (tags: {entry['tags']})")
+            lines.append(f"- [{entry['id']}] {_mark(entry)}{entry['title']} (tags: {entry['tags']}){_scope_note(entry)}")
         lines.append("")
     return lines
 

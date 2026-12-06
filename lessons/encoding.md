@@ -14,8 +14,8 @@
 - platform: windows
 - level: L0
 - wrong: 把多段文本当命令行参数直接传给原生程序
-- right: 写入 UTF-8 临时文件，改用 -QFile / -f 这类文件参数
-- evidence: 原生 argv 在第一个换行处截断，正文被静默削成第一行
+- right: 写入 UTF-8 临时文件，改用该程序自己的文件参数（如某些 CLI 的 -QFile / -f）
+- evidence: 原生 argv 在第一个换行处截断，正文被静默削成第一行；文件参数由具体 CLI 提供，需查其帮助确认
 - source: 2026-12-04
 
 ## [encoding/no-bom] 配置文件写 UTF-8 no BOM

@@ -40,7 +40,7 @@
 - tags: powershell, windows
 - platform: windows
 - level: L1
-- wrong: 直接 & script.ps1，报 UnauthorizedAccess
-- right: 建一个 bat 包装 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0xxx.ps1" %*
-- evidence: 本机策略下 .ps1 被拦，bat 包装后从任何 shell 都能调
+- wrong: 直接 & script.ps1 报 UnauthorizedAccess，或一律用 -ExecutionPolicy Bypass 绕过
+- right: 先向用户确认是否允许绕过；仅在你有权限的开发机且用户同意时用 bat 包装 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0xxx.ps1" %*；企业受管设备的策略往往是故意设置的，不要擅自改
+- evidence: 开发机上 .ps1 被本机策略拦，bat 包装后可调用；企业终端该策略常由管理员统一配置
 - source: 2026-12-04

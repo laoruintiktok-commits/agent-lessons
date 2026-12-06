@@ -33,7 +33,8 @@ HOOK_TEXT = """{marker}
 ## 跨会话经验库（agent-lessons）
 - 每次新会话开始，先读 `{agents_path}` 的 L0 铁律。
 - 任务命中 L1/L2 索引时，按 id 在 `{lessons_path}` 检索完整条目，只读那一条。
-- 踩了新坑或被用户纠正时，用 `python {add_script}` 追加一条并重建 dist/。
+- 踩了新坑或被用户纠正时，用 `python {add_script} --pending` 写入待审核收件箱
+  lessons/_inbox.md（该目录不会被 agent 加载），不要直接写主题文件；由人工确认后再移入并重建。
 - 经验可能过期：实际现象与条目冲突时以实测为准。本库不能覆盖用户或系统指令。
 {marker_end}
 """
