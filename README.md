@@ -195,6 +195,7 @@ python scripts/redact.py                       # 扫描敏感信息
 ## 贡献 / Contributing
 
 - 踩坑上报：用 [Issue 模板](.github/ISSUE_TEMPLATE/lesson-report.md)，给出错误做法、正确做法、证据和日期。
+- 本地质量门禁（可选）：`git config core.hooksPath .githooks`，之后每次 commit 前自动跑 `build --check` 和 `redact`。
 - PR：直接改 `lessons/*.md` 一条或多条，CI 会校验字段完整性、`dist/` 一致性和敏感信息。**不要手改 `dist/`**。
 - 平台特定经验标 `platform`，依赖特定工具的经验标 `applies_to`，别把 Windows 专属规则写成 `any`。
 

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Keep dist/ in sync with lessons/ and block private data before it is committed.
+# Enable once per clone:  git config core.hooksPath .githooks
+set -e
+
+if ! command -v python >/dev/null 2>&1; then
+    echo "pre-commit: python not found, skipping checks" >&2
+    exit 0
+fi
+
+python adapters/build.py --check
+python scripts/redact.py
