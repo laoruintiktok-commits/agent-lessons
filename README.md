@@ -120,8 +120,11 @@ scripts/selftest.py         端到端冒烟测试（在临时副本里跑，不�
 scripts/redact.py           发布前敏感信息扫描
 scripts/install.py          安装（写入绝对路径）
 local/overlay.example.yaml  本机私有配置模板（真实配置不提交）
-VERSION                     版本号
-CONTRIBUTING.md / SECURITY.md
+llms.txt                    给 AI 抓取端的索引入口（llmstxt.org 约定）
+dist/llms-full.txt          全量纯文本，一次抓完；给跑不了本地脚本的消费方
+VERSION                     版本号，会写进 dist/_manifest.json
+CHANGELOG.md                版本变更
+CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md
 ```
 
 ## 条目格式 / Entry format

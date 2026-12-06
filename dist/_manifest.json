@@ -1,5 +1,7 @@
 {
   "generator": "adapters/build.py",
+  "manifest_schema": 2,
+  "version": "0.3.0",
   "platform": "any",
   "lessons_path": "lessons/",
   "lesson_count": 53,

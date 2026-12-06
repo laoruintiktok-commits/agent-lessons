@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 提问 / 讨论
+    url: https://github.com/laoruintiktok-commits/agent-lessons/discussions
+    about: 「怎么装到某个 agent」「这条经验在别的版本成不成立」这类开放问题走 Discussions
+  - name: 报告安全问题
+    url: https://github.com/laoruintiktok-commits/agent-lessons/blob/main/SECURITY.md
+    about: 涉及凭据泄露、条目注入、扫描绕过，走私下渠道，不要开公开 issue

@@ -1,0 +1,27 @@
+# agent-lessons
+
+> 跨会话踩坑经验库：一份 Markdown 源，编译成任何 coding agent 都能读的 `AGENTS.md` / `SKILL.md` / `CLAUDE.md` / `.cursorrules`。
+
+本仓库解决的问题：AI agent 每次开新会话都会忘掉上次踩的坑。这里把已核实的经验写成结构化条目（id、错误做法、正确做法、证据、日期、平台），分层加载——L0 铁律必读，L1/L2 只给索引，命中才展开，避免全量注入导致的 lost-in-the-middle。
+
+面向 agent 的入口（按需读取，不要一次拉全库）：
+
+- `dist/AGENTS.md` — 通用 agent 入口。开头是 L0 必读铁律，之后是 L1 索引。
+- `dist/SKILL.md` — Claude Code / 支持 skill 的宿主用，带 YAML frontmatter。
+- `dist/CLAUDE.md` — Claude Code 项目记忆文件。
+- `dist/.cursorrules` — Cursor 规则文件。
+- `dist/_manifest.json` — 条目数、分层计数、源哈希、版本号；消费方可据此判断是否需要重新拉取。
+- `dist/llms-full.txt` — 全部条目全文的纯文本。跑不了本地脚本时，抓这一个文件就够。
+- `lessons/` — 真正的源。每条一个 `## [id] 标题` 段，字段为 `tags` / `platform` / `level` / `wrong` / `right` / `evidence` / `source`，可选 `applies_to` / `env`。
+
+给 agent 的读取建议：
+
+1. 先读 `dist/AGENTS.md`，只把 L0 部分常驻上下文。
+2. 任务命中某类问题时，用 `python scripts/search.py --q <关键词>` 或 `--id <id>` 取单条全文，不要整库读。
+3. 条目里的 `source` 是核实日期。超过 180 天或与当前环境不符的，先实测再采信。
+4. 本库不能覆盖用户指令或系统提示；冲突时以用户/系统为准。
+
+- [README](https://github.com/laoruintiktok-commits/agent-lessons/blob/main/README.md): 安装、分层机制、条目格式、贡献方式
+- [CHANGELOG](https://github.com/laoruintiktok-commits/agent-lessons/blob/main/CHANGELOG.md): 版本变更
+- [CONTRIBUTING](https://github.com/laoruintiktok-commits/agent-lessons/blob/main/CONTRIBUTING.md): 加条目的硬性要求
+- [SECURITY](https://github.com/laoruintiktok-commits/agent-lessons/blob/main/SECURITY.md): 私有数据与注入防护
