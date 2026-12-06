@@ -1,0 +1,677 @@
+{
+  "version": "0.3.0",
+  "platform": "any",
+  "generated_from": "lessons/*.md",
+  "count": 53,
+  "entries": [
+    {
+      "id": "automation/tick-only-when-alive",
+      "title": "自动化只在宿主进程常驻时触发",
+      "file": "automation.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "automation",
+        "scheduling"
+      ],
+      "source": "2026-11-29",
+      "applies_to": "宿主内调度器定时任务"
+    },
+    {
+      "id": "automation/absolute-paths",
+      "title": "自动化 prompt 内全写绝对路径",
+      "file": "automation.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "automation",
+        "paths"
+      ],
+      "source": "2026-11-29",
+      "applies_to": "宿主内自动化（cwds 等工作目录参数）；cron/计划任务同理"
+    },
+    {
+      "id": "automation/schtasks-permission",
+      "title": "系统级计划任务可用性视会话权限",
+      "file": "automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "automation",
+        "windows"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "automation/running-code",
+      "title": "计划任务返回码 267009 是仍在运行",
+      "file": "automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "automation",
+        "windows"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "automation/pythonw-fails",
+      "title": "计划任务里用 python.exe",
+      "file": "automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "automation",
+        "windows",
+        "python"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "encoding/utf8-first",
+      "title": "解码先试 UTF-8 再试 GBK",
+      "file": "encoding.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "encoding",
+        "text"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "encoding/argv-file",
+      "title": "Windows 长文本走文件参数",
+      "file": "encoding.md",
+      "level": "L0",
+      "platform": "windows",
+      "tags": [
+        "encoding",
+        "cli",
+        "windows"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "encoding/no-bom",
+      "title": "配置文件写 UTF-8 no BOM",
+      "file": "encoding.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "encoding",
+        "config",
+        "json"
+      ],
+      "source": "2026-12-01"
+    },
+    {
+      "id": "encoding/powershell-output",
+      "title": "PowerShell 输出编码与乱码排查",
+      "file": "encoding.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "encoding",
+        "powershell",
+        "windows",
+        "debugging"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "encoding/ascii-comments",
+      "title": "工具脚本注释纯 ASCII",
+      "file": "encoding.md",
+      "level": "L2",
+      "platform": "windows",
+      "tags": [
+        "encoding",
+        "scripting"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "data/yahoo-prev-close",
+      "title": "Yahoo 5d 窗口的 prevClose 不是昨收",
+      "file": "finance-data.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "data",
+        "finance"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "data/sina-premarket-fields",
+      "title": "行情数组下标别搞反",
+      "file": "finance-data.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "data",
+        "finance"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "data/sina-referer",
+      "title": "行情接口要带 Referer 并注意 GBK",
+      "file": "finance-data.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "data",
+        "finance",
+        "http"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "data/cn-stock-colors",
+      "title": "A 股配色涨红跌绿",
+      "file": "finance-data.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "data",
+        "finance",
+        "visualization"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "data/cross-validate",
+      "title": "关键数值至少双源交叉验证",
+      "file": "finance-data.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "data",
+        "finance",
+        "verification"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "data/chinese-font",
+      "title": "中文字体要显式注册",
+      "file": "finance-data.md",
+      "level": "L2",
+      "platform": "windows",
+      "tags": [
+        "data",
+        "visualization",
+        "python"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "gui/one-script",
+      "title": "多步 GUI 操作必须在同一脚本内连续完成",
+      "file": "gui-automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "gui",
+        "automation",
+        "timing"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "gui/electron-uiautomation",
+      "title": "Electron 自绘窗口控件树拿不到按钮",
+      "file": "gui-automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "gui",
+        "electron",
+        "windows"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "gui/ctypes-signatures",
+      "title": "ctypes 函数签名要逐个核对",
+      "file": "gui-automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "gui",
+        "ctypes",
+        "windows"
+      ],
+      "source": "2026-12-03"
+    },
+    {
+      "id": "gui/foreground",
+      "title": "抢焦点用 AttachThreadInput",
+      "file": "gui-automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "gui",
+        "windows",
+        "focus"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "gui/client-screen-coords",
+      "title": "窗口偏出屏幕先 MoveWindow 再算坐标",
+      "file": "gui-automation.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "gui",
+        "windows",
+        "coordinates"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "gui/input-fuzzy-match",
+      "title": "输入框清空和联系人匹配要特殊处理",
+      "file": "gui-automation.md",
+      "level": "L2",
+      "platform": "windows",
+      "tags": [
+        "gui",
+        "ocr"
+      ],
+      "source": "2026-12-03"
+    },
+    {
+      "id": "gui/foreground-check",
+      "title": "不要用 hwnd 判定前台成功",
+      "file": "gui-automation.md",
+      "level": "L2",
+      "platform": "windows",
+      "tags": [
+        "gui",
+        "windows",
+        "debugging"
+      ],
+      "source": "2026-12-03"
+    },
+    {
+      "id": "mcp/session-state",
+      "title": "MCP 每次调用可能是独立会话",
+      "file": "mcp.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "mcp",
+        "state"
+      ],
+      "source": "2026-12-07"
+    },
+    {
+      "id": "mcp/double-json",
+      "title": "双层 JSON 加尾部提示语要用 raw_decode",
+      "file": "mcp.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "mcp",
+        "parsing"
+      ],
+      "source": "2026-12-07"
+    },
+    {
+      "id": "mcp/stdio-parse",
+      "title": "stdio MCP 客户端逐行解析并跳过非协议行",
+      "file": "mcp.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "mcp",
+        "parsing"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "mcp/startup-args-control-tools",
+      "title": "工具集由启动参数决定，改完必须重启",
+      "file": "mcp.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "mcp",
+        "configuration"
+      ],
+      "source": "2026-12-04",
+      "applies_to": "支持 enable_toolset / --all-tools 这类启动参数的 MCP 客户端"
+    },
+    {
+      "id": "mcp/dont-run-setup",
+      "title": "不要用 setup 命令修 MCP 配置",
+      "file": "mcp.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "mcp",
+        "configuration"
+      ],
+      "source": "2026-12-04",
+      "applies_to": "带 setup/doctor 子命令且会重写 MCP 配置的 CLI"
+    },
+    {
+      "id": "memory/single-source",
+      "title": "跨会话记忆靠自动注入入口加固定正文",
+      "file": "memory.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "memory",
+        "persistence"
+      ],
+      "source": "2026-12-04",
+      "applies_to": "有用户级注入入口+工作区结构的 agent；其他 agent 用原生记忆"
+    },
+    {
+      "id": "memory/tool-location",
+      "title": "工具脚本放用户级固定目录",
+      "file": "memory.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "memory",
+        "tooling",
+        "paths"
+      ],
+      "source": "2026-12-04",
+      "applies_to": "工作区按时间戳隔离的 agent；固定目录 agent 可放项目内"
+    },
+    {
+      "id": "memory/record-immediately",
+      "title": "踩坑立刻沉淀，只写已核实",
+      "file": "memory.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "memory",
+        "contribution"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "memory/search-may-fail",
+      "title": "历史对话检索不可靠时别依赖",
+      "file": "memory.md",
+      "level": "L2",
+      "platform": "any",
+      "tags": [
+        "memory",
+        "tooling"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "proxy/probe-first",
+      "title": "代理先探活再用",
+      "file": "proxy-network.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "proxy",
+        "network",
+        "verification"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "proxy/sandbox-egress",
+      "title": "沙盒注入的出口代理可能是故障源",
+      "file": "proxy-network.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "proxy",
+        "sandbox"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "proxy/path-fallback",
+      "title": "主站不通就走 CDN 或镜像",
+      "file": "proxy-network.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "proxy",
+        "network",
+        "fallback"
+      ],
+      "source": "2026-11-29"
+    },
+    {
+      "id": "re/go-symbol-first",
+      "title": "Go 二进制先查符号表",
+      "file": "reverse-engineering.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "reverse-engineering",
+        "binary"
+      ],
+      "source": "2026-12-07"
+    },
+    {
+      "id": "re/strings-find",
+      "title": "常量池误报时改搜原始字节",
+      "file": "reverse-engineering.md",
+      "level": "L2",
+      "platform": "any",
+      "tags": [
+        "reverse-engineering",
+        "binary"
+      ],
+      "source": "2026-12-07"
+    },
+    {
+      "id": "scraping/verify-body",
+      "title": "200 不等于抓到正文",
+      "file": "scraping.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "verification",
+        "http"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "scraping/real-href",
+      "title": "从列表页 DOM 提真实链接",
+      "file": "scraping.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "links"
+      ],
+      "source": "2026-11-29"
+    },
+    {
+      "id": "scraping/api-first",
+      "title": "反爬死磕网页时先找官方 API",
+      "file": "scraping.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "api",
+        "fallback"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "scraping/search-fallback",
+      "title": "中文机构类查询不要用搜索引擎",
+      "file": "scraping.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "search",
+        "chinese"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "scraping/body-attribute",
+      "title": "抓取库的正文属性要查文档",
+      "file": "scraping.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "api"
+      ],
+      "source": "2026-11-29"
+    },
+    {
+      "id": "scraping/browser-mode",
+      "title": "JS 渲染页用浏览器模式并装对内核",
+      "file": "scraping.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "javascript",
+        "headless"
+      ],
+      "source": "2026-11-29"
+    },
+    {
+      "id": "scraping/select-hidden-option",
+      "title": "隐藏 option 用 select_option 而非 click",
+      "file": "scraping.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "javascript",
+        "forms"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "scraping/user-agent",
+      "title": "401/403 先换 UA 再怀疑别的",
+      "file": "scraping.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "http",
+        "headers"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "scraping/official-data-over-marketing",
+      "title": "机构数据优先用论文和公开数据",
+      "file": "scraping.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "data-quality"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "scraping/cross-check-prices",
+      "title": "比价站单价要交叉取区间",
+      "file": "scraping.md",
+      "level": "L1",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "data-quality",
+        "price"
+      ],
+      "source": "2026-12-06"
+    },
+    {
+      "id": "scraping/login-wall",
+      "title": "登录墙后抓不到就换可达正文页",
+      "file": "scraping.md",
+      "level": "L2",
+      "platform": "any",
+      "tags": [
+        "scraping",
+        "fallback"
+      ],
+      "source": "2026-11-30"
+    },
+    {
+      "id": "shell/exit-code",
+      "title": "失败必须 exit 1",
+      "file": "shell-windows.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "shell",
+        "error-handling"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "shell/case-insensitive-var",
+      "title": "PowerShell 变量名不区分大小写",
+      "file": "shell-windows.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "powershell",
+        "windows",
+        "pitfalls"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "shell/dryrun",
+      "title": "留 DryRun 自检入口",
+      "file": "shell-windows.md",
+      "level": "L0",
+      "platform": "any",
+      "tags": [
+        "shell",
+        "debugging"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "shell/psscriptroot",
+      "title": "PSScriptRoot 在 param 默认值里为空",
+      "file": "shell-windows.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "powershell",
+        "windows",
+        "pitfalls"
+      ],
+      "source": "2026-12-04"
+    },
+    {
+      "id": "shell/execution-policy",
+      "title": "执行策略禁止 ps1 时用 bat 包装",
+      "file": "shell-windows.md",
+      "level": "L1",
+      "platform": "windows",
+      "tags": [
+        "powershell",
+        "windows"
+      ],
+      "source": "2026-12-04"
+    }
+  ]
+}

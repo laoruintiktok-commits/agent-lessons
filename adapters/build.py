@@ -324,6 +324,34 @@ def _version() -> str:
         return "0.0.0"
 
 
+def build_index(entries: list[dict], platform: str, lessons_path: str = "lessons/") -> str:
+    """Machine-readable index: ids, titles, tags, tiers. No bodies — those live in llms-full.txt."""
+    lessons_path = _norm_path(lessons_path)
+    rows = []
+    for entry in entries:
+        row = {
+            "id": entry["id"],
+            "title": entry["title"],
+            "file": entry["file"],
+            "level": entry["level"],
+            "platform": entry["platform"],
+            "tags": [tag.strip() for tag in entry["tags"].split(",") if tag.strip()],
+            "source": entry["source"],
+        }
+        for key in ("applies_to", "env"):
+            if key in entry:
+                row[key] = entry[key]
+        rows.append(row)
+    payload = {
+        "version": _version(),
+        "platform": platform,
+        "generated_from": f"{lessons_path}*.md",
+        "count": len(rows),
+        "entries": rows,
+    }
+    return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+
+
 def generate(entries: list[dict], platform: str, lessons_path: str, out_dir: Path) -> None:
     manifest = {
         "generator": "adapters/build.py",
@@ -343,6 +371,7 @@ def generate(entries: list[dict], platform: str, lessons_path: str, out_dir: Pat
     _write(out_dir / "CLAUDE.md", build_agents_md(entries, platform, lessons_path))
     _write(out_dir / ".cursorrules", build_cursorrules(entries, lessons_path))
     _write(out_dir / "llms-full.txt", build_llms_full(entries, platform, lessons_path))
+    _write(out_dir / "_index.json", build_index(entries, platform, lessons_path))
     _write(out_dir / "_manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
 
 

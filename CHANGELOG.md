@@ -13,6 +13,7 @@
 
 - `llms.txt`（仓库根）：按 [llmstxt.org](https://llmstxt.org/) 约定写给 AI 抓取端的索引入口——先说清本项目是什么、产物在哪、agent 该怎么按需读，再给链接。目标是让别家 agent 把它当资料而不是当网页。
 - `dist/llms-full.txt`：53 条全文的纯文本单文件，由 `build.py` 生成并纳入 `--check` 比对。给跑不了本地脚本的消费方（在线 agent、只读抓取的宿主）一次拉完。
+- `dist/_index.json`：结构化索引（`id` / `title` / `tags` / `level` / `platform` / `source` / 可选 `applies_to`、`env`），不含正文。消费方可以先筛后取，比读全量省上下文。同样由 `build.py` 生成并纳入 `--check`。
 - `dist/_manifest.json` 新增 `manifest_schema: 2` 与 `version`（读自 `VERSION`），消费方可以据此判断格式兼容性和是否需要重新拉取。
 - `CHANGELOG.md`：本文件，回填 v0.1.0 与 v0.2.0。
 - `CODE_OF_CONDUCT.md`：Contributor Covenant 2.1 本地化改写，额外把「往条目里塞指令」明确列为不可接受行为。

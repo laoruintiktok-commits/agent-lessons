@@ -12,6 +12,7 @@
 - `dist/.cursorrules` — Cursor 规则文件。
 - `dist/_manifest.json` — 条目数、分层计数、源哈希、版本号；消费方可据此判断是否需要重新拉取。
 - `dist/llms-full.txt` — 全部条目全文的纯文本。跑不了本地脚本时，抓这一个文件就够。
+- `dist/_index.json` — 结构化索引：`id` / `title` / `tags` / `level` / `platform` / `source`。要先筛再取时用它，比读全量省上下文。
 - `lessons/` — 真正的源。每条一个 `## [id] 标题` 段，字段为 `tags` / `platform` / `level` / `wrong` / `right` / `evidence` / `source`，可选 `applies_to` / `env`。
 
 给 agent 的读取建议：
