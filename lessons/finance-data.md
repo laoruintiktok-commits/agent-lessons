@@ -24,7 +24,7 @@
 - level: L1
 - wrong: 无头请求实时行情接口，403 后放弃
 - right: 加 Referer 指向站点主域，按 GBK 解码返回内容
-- evidence: 不带 Referer 一律 403
+- evidence: 同一接口不带 Referer 返回 403，补上主域 Referer 后 200；返回体是 GBK，按 UTF-8 解会全是乱码
 - source: 2026-11-30
 
 ## [data/cn-stock-colors] A 股配色涨红跌绿
@@ -51,5 +51,5 @@
 - level: L2
 - wrong: 直接画图，负号变方块、中文缺字
 - right: 注册系统中文字体文件并设置 sans-serif，同时关闭 unicode_minus
-- evidence: matplotlib 默认字体不含中文
+- evidence: matplotlib 默认字体渲染中文全是方块、负号也变方块，注册中文字体并关 unicode_minus 后才正常
 - source: 2026-11-30

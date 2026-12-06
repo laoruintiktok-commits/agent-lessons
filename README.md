@@ -1,5 +1,10 @@
 # agent-lessons
 
+[![ci](https://github.com/laoruintiktok-commits/agent-lessons/actions/workflows/ci.yml/badge.svg)](https://github.com/laoruintiktok-commits/agent-lessons/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/laoruintiktok-commits/agent-lessons)](https://github.com/laoruintiktok-commits/agent-lessons/releases)
+[![license](https://img.shields.io/github/license/laoruintiktok-commits/agent-lessons)](LICENSE)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 **跨会话踩坑经验库 / Cross-session lessons for coding agents.**
 
 把「踩坑 → 验证 → 沉淀 → 下个会话自动加载」做成一套可移植、可贡献、多 agent 通用的机制。一份源（`lessons/`），生成所有格式：`AGENTS.md`、`SKILL.md`、`CLAUDE.md`、`.cursorrules`。条目数和 L0 铁律数量以 `dist/` 为准。
@@ -10,7 +15,9 @@
 
 AI agent 每次开新会话都会忘记上次踩过的坑：同一个编码问题、同一个反爬页面、同一个 PowerShell 陷阱，反复试错。agent-lessons 把已核实的经验写成结构化条目，分层加载，让 agent 在新会话里直接用「正确做法」，而不是重新摸索。
 
-**为什么不直接写进 CLAUDE.md？** 那样所有经验每次会话全量进上下文。这里分三层：只有 L0 铁律必读，L1/L2 只给索引，命中时才按 id 读那一条，常规会话不占上下文。
+**为什么不直接写进 CLAUDE.md？** 全量注入有两个问题：条目越多，中间部分越容易被忽略（lost-in-the-middle）；而且上下文窗口被长期占住。这里分三层：只有 L0 铁律必读，L1/L2 只给索引，命中时按 id 或关键词只读那一条。
+
+需要说明的是：全局指令通常会命中 prompt cache，所以**省 token 不是主要收益**，主要收益是让 agent 在正确的时机读到正确的条目，以及让经验能独立于某个 agent 的私有记忆文件长期演进。
 
 ### agent 实际看到什么
 
@@ -82,6 +89,8 @@ python scripts/install.py --dry-run
 
 L0 + L1 + L2 全部列在生成的指令文件里，条目总数与各层数量写在文件末尾，不会出现「有条目但索引里找不到」。
 
+检索方式：命中索引后，用 `python scripts/search.py --id <id> --full` 取完整条目，或 `--q "关键词"` 模糊查找。不匹配时脚本不输出任何内容，不会污染上下文。
+
 两条约定：
 
 - 经验会过期。实际现象与条目冲突时，以实测为准，并更新条目。
@@ -104,10 +113,15 @@ lessons/                    唯一真相源，按主题分文件
   reverse-engineering.md    二进制分析
 adapters/build.py           生成器（无第三方依赖）
 dist/                       生成物，提交到仓库，禁止手改
-scripts/add_lesson.py       追加条目 + 重建 + 同步本机
+scripts/add_lesson.py       追加条目 + 重建 + 同步本机（--pending 进收件箱）
+scripts/search.py           按关键词/id 精确检索；无匹配时不输出任何内容
+scripts/audit.py            质量与退休检查：过期、弱证据、重复、L0 预算
+scripts/selftest.py         端到端冒烟测试（在临时副本里跑，不碰真实文件）
 scripts/redact.py           发布前敏感信息扫描
 scripts/install.py          安装（写入绝对路径）
 local/overlay.example.yaml  本机私有配置模板（真实配置不提交）
+VERSION                     版本号
+CONTRIBUTING.md / SECURITY.md
 ```
 
 ## 条目格式 / Entry format
@@ -153,6 +167,15 @@ python scripts/add_lesson.py --pending --id scraping/new-rule ...
 
 条目会写入 `lessons/_inbox.md`（`build.py` 不读取，不会进入 agent 上下文），由人工核对后移入主题文件并重建。这样可防止 agent 读到恶意网页后把投毒文字写进 L0。安装脚本注入的钩子默认使用 `--pending`。
 
+**精确检索**（比让 agent 读整个文件更省事，也更不容易漏）：
+
+```bash
+python scripts/search.py --q "gbk encoding"    # 关键词，无匹配时无输出
+python scripts/search.py --id scraping/verify-body --full
+python scripts/search.py --tag proxy --level L1
+python scripts/search.py --stats               # 各层数量
+```
+
 重建与验证：
 
 ```bash
@@ -160,6 +183,8 @@ python adapters/build.py
 python adapters/build.py --platform windows    # 只出 Windows 相关条目
 python adapters/build.py --lessons-path /abs/path/to/lessons --output /tmp/out
 python adapters/build.py --check               # 校验生成物无漂移
+python scripts/audit.py                        # 质量 / 退休检查
+python scripts/selftest.py                     # 端到端自测（CI 也跑）
 python scripts/redact.py                       # 扫描敏感信息
 ```
 

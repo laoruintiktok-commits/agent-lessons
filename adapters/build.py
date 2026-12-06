@@ -33,6 +33,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_L0 = 20          # README promises "L0 <= 20"
 MAX_L0_RIGHT = 120   # L0 must stay one short line
 MAX_RIGHT = 240
+MIN_EVIDENCE = 12    # shorter usually means a conclusion, not an observable symptom
 
 # Entries are injected into agent context, so they are effectively instructions.
 INJECTION_RE = re.compile(
@@ -126,6 +127,8 @@ def _validate(entry: dict, filename: str) -> None:
         raise LessonError(f"{where} 'right' too long (max {MAX_RIGHT})")
     if entry["level"] == "L0" and len(entry["right"]) > MAX_L0_RIGHT:
         raise LessonError(f"{where} L0 'right' too long (max {MAX_L0_RIGHT})")
+    if len(entry["evidence"]) < MIN_EVIDENCE:
+        raise LessonError(f"{where} 'evidence' too short (min {MIN_EVIDENCE}); describe an observable symptom")
     for field in ("title", "wrong", "right", "evidence", "applies_to", "env"):
         text = entry.get(field, "")
         if INJECTION_RE.search(text):
@@ -140,6 +143,9 @@ def _check_l0_budget(entries: list[dict]) -> None:
     n = sum(1 for e in entries if e["level"] == "L0")
     if n > MAX_L0:
         raise LessonError(f"too many L0 entries: {n} (max {MAX_L0}); demote the least frequent ones")
+    if n >= MAX_L0 - 2:
+        print(f"warning: {n} L0 entries, close to the {MAX_L0} limit; "
+              "demote the least frequent before adding more", file=sys.stderr)
 
 
 def _write(path: Path, text: str) -> None:

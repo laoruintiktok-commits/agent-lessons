@@ -24,7 +24,7 @@
 - level: L1
 - wrong: 假定所有 API 都在 user32，不设 restype
 - right: GetCurrentThreadId 在 kernel32；GlobalAlloc/GlobalLock 设 restype 避免指针截断
-- evidence: 指针被截成 0，剪贴板操作静默失败
+- evidence: 不设 restype 时返回值被截成 0，剪贴板写入静默失败且无报错；设 ctypes.c_void_p 后恢复正常
 - source: 2026-12-03
 
 ## [gui/foreground] 抢焦点用 AttachThreadInput

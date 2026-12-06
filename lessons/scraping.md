@@ -15,7 +15,7 @@
 - level: L0
 - wrong: 凭标题和站点规则拼 URL
 - right: 从列表页 DOM 的 a[href] 提取真实地址，再逐条跟进
-- evidence: 曾按标题拼链接，4/4 得到 404
+- evidence: 按标题拼出 4 条详情页链接，4/4 返回 404；改从列表页 a[href] 提取后全部可达
 - source: 2026-11-29
 
 ## [scraping/api-first] 反爬死磕网页时先找官方 API

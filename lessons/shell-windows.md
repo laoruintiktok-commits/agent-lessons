@@ -6,7 +6,7 @@
 - level: L0
 - wrong: 脚本无论成败都返回 0
 - right: 错误分支显式 exit 1，解析 NDJSON 时单独收集 error 类型
-- evidence: 旧脚本恒返回 0，失败看起来像成功
+- evidence: 旧脚本失败时仍返回 0，调用方据此判成功，错误被静默吞掉；改为错误分支 exit 1 后才暴露
 - source: 2026-12-04
 
 ## [shell/case-insensitive-var] PowerShell 变量名不区分大小写
