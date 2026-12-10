@@ -91,8 +91,21 @@ def main() -> int:
         p = r.run(build)
         dist = sandbox / "dist"
         r.check("build succeeds", p.returncode == 0, p.stderr[-400:])
-        r.check("build emits 4 instruction files + manifest",
-                all((dist / n).exists() for n in ("AGENTS.md", "SKILL.md", "CLAUDE.md", ".cursorrules", "_manifest.json")))
+
+        # every format advertised in the support matrix must actually be emitted
+        expected_formats = (
+            "AGENTS.md", "CLAUDE.md", "GEMINI.md", "CONVENTIONS.md",
+            ".github/copilot-instructions.md",
+            ".cursorrules", ".windsurfrules", ".clinerules", "SKILL.md",
+        )
+        missing = [n for n in expected_formats if not (dist / n).exists()]
+        r.check("build emits every advertised format", not missing,
+                "missing: " + ", ".join(missing) if missing else "")
+
+        manifest = json.loads((dist / "_manifest.json").read_text(encoding="utf-8"))
+        r.check("manifest lists formats that match disk",
+                sorted(manifest.get("formats", [])) == sorted(expected_formats),
+                f"manifest={sorted(manifest.get('formats', []))}")
 
         p = r.run(build, "--check")
         r.check("build --check is reproducible", p.returncode == 0, p.stdout + p.stderr)

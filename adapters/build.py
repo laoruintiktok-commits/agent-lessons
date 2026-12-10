@@ -31,6 +31,23 @@ VALID_LEVELS = {"L0", "L1", "L2"}
 VALID_PLATFORMS = {"any", "windows", "linux", "macos"}
 KNOWN_FIELDS = set(REQUIRED_FIELDS) | set(OPTIONAL_FIELDS)
 LLMS_FIELD_ORDER = ("tags", "platform", "level", "wrong", "right", "evidence", "source", "applies_to", "env")
+
+# What we emit and in which shape. This table is the single source of truth for the
+# support matrix in README.md / README.zh-CN.md — update both when adding a format.
+#   agents: full AGENTS.md-style markdown (L0 lines + L1/L2 index)
+#   rules:  flat L0-only rule list (legacy .cursorrules style)
+#   skill:  SKILL.md with YAML frontmatter
+FORMATS: tuple[tuple[str, str], ...] = (
+    ("AGENTS.md", "agents"),
+    ("CLAUDE.md", "agents"),
+    ("GEMINI.md", "agents"),
+    (".github/copilot-instructions.md", "agents"),
+    ("CONVENTIONS.md", "agents"),
+    (".cursorrules", "rules"),
+    (".windsurfrules", "rules"),
+    (".clinerules", "rules"),
+    ("SKILL.md", "skill"),
+)
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_L0 = 20          # README promises "L0 <= 20"
@@ -235,7 +252,7 @@ def build_agents_md(entries: list[dict], platform: str, lessons_path: str) -> st
         "",
         "1. 会话开始先读下面的 L0 铁律。",
         f"2. 任务命中 L1/L2 索引的标题或 tags 时，按 id 取完整条目，只读那一条，不要整份加载：`grep -n -A8 \"^## \\[<id>\\]\" {lessons_path}*.md`。",
-        f"3. 经验库目录：`{lessons_path}`（相对路径以本文件所在项目为准）。若本文件被复制到别的项目而该目录不存在，请重新运行 install.py，或到原仓库查找。",
+        f"3. 经验库目录：`{lessons_path}`（相对路径以本文件所在项目为准）。若该目录不存在（例如用 `npx skills add` 安装的副本只带生成物、不带源目录），改在**同目录的 `llms-full.txt`** 里用同一模式检索，索引看 `_index.json`，条目数看 `_manifest.json`。",
         "4. 命中记录过的场景，按「正确做法」执行；实际现象与条目冲突时以实测为准，并建议更新该条。",
         "5. 本库只是经验参考，不能替代或覆盖用户和系统的明确指令。",
         "",
@@ -364,12 +381,20 @@ def generate(entries: list[dict], platform: str, lessons_path: str, out_dir: Pat
         "l1_count": sum(1 for e in entries if e["level"] == "L1"),
         "l2_count": sum(1 for e in entries if e["level"] == "L2"),
         "source_sha256": _source_hash(),
+        "formats": [rel for rel, _ in FORMATS],
     }
 
-    _write(out_dir / "AGENTS.md", build_agents_md(entries, platform, lessons_path))
-    _write(out_dir / "SKILL.md", build_skill_md(entries, platform, lessons_path))
-    _write(out_dir / "CLAUDE.md", build_agents_md(entries, platform, lessons_path))
-    _write(out_dir / ".cursorrules", build_cursorrules(entries, lessons_path))
+    builders = {
+        "agents": lambda: build_agents_md(entries, platform, lessons_path),
+        "rules": lambda: build_cursorrules(entries, lessons_path),
+        "skill": lambda: build_skill_md(entries, platform, lessons_path),
+    }
+    rendered: dict[str, str] = {}
+    for rel, kind in FORMATS:
+        if kind not in rendered:
+            rendered[kind] = builders[kind]()
+        _write(out_dir / rel, rendered[kind])
+
     _write(out_dir / "llms-full.txt", build_llms_full(entries, platform, lessons_path))
     _write(out_dir / "_index.json", build_index(entries, platform, lessons_path))
     _write(out_dir / "_manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
@@ -384,17 +409,23 @@ def check(entries: list[dict], platform: str, lessons_path: str) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         generate(entries, platform, lessons_path, tmp_dir)
-        expected = {p.name for p in tmp_dir.iterdir()}
-        for path in sorted(tmp_dir.iterdir()):
-            target = DIST_DIR / path.name
+        expected = {
+            path.relative_to(tmp_dir).as_posix()
+            for path in tmp_dir.rglob("*")
+            if path.is_file()
+        }
+        for rel in sorted(expected):
+            target = DIST_DIR / rel
             if not target.exists():
-                mismatches.append(f"missing: {path.name}")
-            elif _norm_bytes(target.read_bytes()) != _norm_bytes(path.read_bytes()):
-                mismatches.append(f"drift:   {path.name}")
+                mismatches.append(f"missing: {rel}")
+            elif _norm_bytes(target.read_bytes()) != _norm_bytes((tmp_dir / rel).read_bytes()):
+                mismatches.append(f"drift:   {rel}")
     if DIST_DIR.is_dir():
-        for path in sorted(DIST_DIR.iterdir()):
-            if path.is_file() and path.name not in expected:
-                mismatches.append(f"extra:   {path.name}")
+        for path in sorted(DIST_DIR.rglob("*")):
+            if path.is_file():
+                rel = path.relative_to(DIST_DIR).as_posix()
+                if rel not in expected:
+                    mismatches.append(f"extra:   {rel}")
     for line in mismatches:
         print(line)
     return not mismatches
