@@ -7,6 +7,29 @@
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-11
+
+对标同赛道项目后补齐覆盖面，并修掉一个安装后失效的指引。
+
+### Added
+
+- **五种新输出格式**，产物总数 4 → 9：`GEMINI.md`（Gemini CLI）、`.github/copilot-instructions.md`（GitHub Copilot）、`.windsurfrules`（Windsurf）、`.clinerules`（Cline / Roo Code）、`CONVENTIONS.md`（Aider）。新格式标为「仅产出文件」——文件名与格式按厂商文档，但未在本仓库 CI 里跑过那些客户端，状态列如实区分。
+- `FORMATS` 常量成为格式清单的单一来源：`build.py` 按它输出、`_manifest.json` 记录它、`selftest.py` 断言磁盘与 manifest 一致、README 的支持矩阵以它为准，四者不会再分叉。
+- `README.zh-CN.md`：中文版独立成文件，与英文版顶部互链。此前中英混排在同一份文件里，两种语言的读者都在跳读。
+- 支持矩阵表：agent × 产物文件 × `tested` / `file only`。诚实标注边界，而不是笼统写「支持 N 个 agent」。
+- `MIGRATE.md`：一段可复制的提示词，把已有的 `CLAUDE.md` / `LESSONS.md` / `.cursorrules` 转成条目格式。含九条硬性规则：单行字段、id 形状、禁止编造 evidence、平台判定、L0 上限、空话丢弃。
+- `redact.py --path`：扫描仓库外的文件（可重复传多个文件或目录）。迁移流程需要先脱敏旧文件，而旧文件必然不在仓库里。默认的 git 跟踪扫描行为不变。
+- 接入 skills CLI 分发：`npx skills add laoruintiktok-commits/agent-lessons` 一条命令覆盖 79 个 agent，实测通过（CLI 能发现本仓库的 skill 并复制生成物）。
+
+### Changed
+
+- `--check` 改用 `rglob` 按相对路径比对，支持 `.github/` 子目录产物；extra 检测同步改。
+- 生成文件的使用规则补一条兜底：当 `lessons/` 目录不存在时（`npx skills add` 只复制生成物、不带源目录），改在同目录的 `llms-full.txt` 里按 `## [id]` 检索，索引看 `_index.json`。此前这条指引在 CLI 安装场景下是死链。
+
+### Fixed
+
+- `selftest.py` 的格式断言从「4 个指令文件」升级为「矩阵里每个格式都产出」+「manifest 的 formats 与磁盘一致」，共 20 条通过。
+
 ## [0.3.0] — 2026-12-07
 
 ### Added

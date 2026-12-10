@@ -3,6 +3,7 @@
 
     python scripts/redact.py
     python scripts/redact.py --fix
+    python scripts/redact.py --path ~/notes/CLAUDE.md --path ~/notes/lessons/
 
 Exit code 1 means leaks (or unreadable files) were found. Rules that are
 heuristic are reported as "review" and never auto-replaced.
@@ -63,7 +64,20 @@ def private_rules() -> list[tuple[str, re.Pattern]]:
     return [("private-term", re.compile(p, re.I)) for p in patterns]
 
 
-def collect_files() -> list[Path]:
+def collect_files(extra: list[str] | None = None) -> list[Path]:
+    if extra:
+        # explicit target mode: used by MIGRATE.md to vet files outside the repo
+        picked: set[Path] = set()
+        for item in extra:
+            target = Path(item).expanduser()
+            if target.is_dir():
+                picked.update(p for p in target.rglob("*") if p.is_file())
+            elif target.is_file():
+                picked.add(target)
+            else:
+                print(f"skip (not found): {item}")
+        return sorted(picked)
+
     self_path = Path(__file__).resolve()
     files: list[Path] = []
     try:
@@ -89,16 +103,32 @@ def mask(snippet: str) -> str:
     return snippet[:4] + "…(" + str(len(snippet)) + " chars)" if len(snippet) > 8 else "…"
 
 
+def _display(path: Path) -> str:
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def _in_dist(path: Path) -> bool:
+    try:
+        return "dist" in path.relative_to(ROOT).parts
+    except ValueError:
+        return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--fix", action="store_true", help="apply AUTO_RULES replacements (not in dist/)")
+    parser.add_argument("--path", action="append", metavar="PATH",
+                        help="scan these files/dirs instead of git-tracked files (repeatable)")
     args = parser.parse_args()
 
     review_rules = REVIEW_RULES + private_rules()
     findings: list[tuple[Path, int, str, str, str]] = []
     fix_count = 0
 
-    for path in collect_files():
+    for path in collect_files(args.path):
         raw = path.read_bytes()
         if b"\0" in raw[:4096]:
             continue                                   # binary
@@ -123,7 +153,7 @@ def main() -> int:
             new_lines.append(line)
         new_text = "".join(new_lines)
 
-        in_dist = "dist" in path.relative_to(ROOT).parts
+        in_dist = _in_dist(path)
         if args.fix and new_text != text.lstrip("\ufeff") and not in_dist:
             with path.open("w", encoding="utf-8", newline="") as handle:   # keep original line endings
                 handle.write(new_text)
@@ -133,7 +163,7 @@ def main() -> int:
         print("clean: no private data patterns found")
         return 0
 
-    rel = lambda p: p.relative_to(ROOT).as_posix()
+    rel = _display
     for path, lineno, label, kind, shown in findings:
         print(f"{kind:6} {label:22} {rel(path)}:{lineno}  {shown}")
 
